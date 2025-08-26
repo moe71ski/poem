@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You ❤️</title>
+<style>
+  body{margin:0; font-family:sans-serif; background:#0e0f1a; color:#f6f7fb;}
+  .container{padding:20px; max-width:600px; margin:auto;}
+  h1{text-align:center; margin-bottom:10px;}
+  .tabs{display:flex; justify-content:center; gap:10px; margin-bottom:20px;}
+  .tab{padding:8px 14px; border-radius:8px; background:rgba(255,255,255,.08); cursor:pointer;}
+  .tab.active{background:linear-gradient(90deg,#ff5fa2,#79ffe1); color:#0c0d18;}
+  .poem{background:rgba(255,255,255,.05); padding:14px; border-radius:12px; min-height:120px; overflow:auto;}
+  button{margin-top:10px; padding:10px 14px; border:none; border-radius:8px; background:#f6f7fb; color:#0c0d18; cursor:pointer;}
+  .hidden{display:none;}
+  .secret{margin-top:10px;}
+  iframe{width:100%; height:50px; border:none; border-radius:12px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>For Lama ❤️</h1>
+<div class="tabs">
+  <div class="tab active" data-tab="dream">Dream</div>
+  <div class="tab" data-tab="memory">Memory</div>
+  <div class="tab" data-tab="secret">Secret</div>
+</div>
+
+<div id="dream" class="poem"></div>
+<button id="revealDream">Reveal next line</button>
+
+<div id="memory" class="poem hidden"></div>
+<button id="revealMemory" class="hidden">Reveal next line</button>
+
+<div id="secret" class="poem hidden">
+  <div class="secret">
+    <input type="text" id="secretInput" placeholder="Enter secret code"/>
+    <button id="unlockSecret">Unlock</button>
+    <div id="secretPoem" class="hidden"></div>
+  </div>
+</div>
+
+<h3 style="text-align:center; margin-top:20px;">Music</h3>
+<iframe src="https://www.youtube.com/embed/L7vJ07HkqDQ?autoplay=0&controls=1&loop=1" allow="autoplay"></iframe>
+
+</div>
+
+<script>
+const dreamLines = [
+"Your eyes linger in the smoke of my coffee,",
+"they rise and vanish with the steam.",
+"The night bends like a dream too heavy to wake from,",
+"and all its weight is you."
+];
+const memoryLines = [
+"I saw your face once, and the world tilted,",
+"like a Lynchian hallway with no end.",
+"Everything ordinary became strange,",
+"and strange things suddenly felt like home."
+];
+const secretLines = [
+"There are cups of coffee I never finish,",
+"because I sit staring, waiting,",
+"as if the surface might tremble and show me your name.",
+"This secret is simple: you are already everywhere."
+];
+
+let dreamIndex=0, memoryIndex=0;
+
+const dreamDiv=document.getElementById('dream');
+const memoryDiv=document.getElementById('memory');
+const secretDiv=document.getElementById('secret');
+const revealDreamBtn=document.getElementById('revealDream');
+const revealMemoryBtn=document.getElementById('revealMemory');
+const secretInput=document.getElementById('secretInput');
+const unlockSecretBtn=document.getElementById('unlockSecret');
+const secretPoem=document.getElementById('secretPoem');
+
+revealDreamBtn.onclick = ()=>{
+  if(dreamIndex<dreamLines.length){
+    const line=document.createElement('div'); line.textContent=dreamLines[dreamIndex++]; dreamDiv.appendChild(line);
+  }
+};
+revealMemoryBtn.onclick = ()=>{
+  if(memoryIndex<memoryLines.length){
+    const line=document.createElement('div'); line.textContent=memoryLines[memoryIndex++]; memoryDiv.appendChild(line);
+  }
+};
+
+unlockSecretBtn.onclick = ()=>{
+  if(secretInput.value.toLowerCase()==="lama" || secretInput.value==="0906"){
+    secretPoem.innerHTML="";
+    secretLines.forEach(line=>{const d=document.createElement('div'); d.textContent=line; secretPoem.appendChild(d);});
+    secretPoem.classList.remove('hidden');
+  } else alert("Wrong code");
+};
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const t=tab.dataset.tab;
+  dreamDiv.classList.add('hidden'); revealDreamBtn.classList.add('hidden');
+  memoryDiv.classList.add('hidden'); revealMemoryBtn.classList.add('hidden');
+  secretDiv.classList.add('hidden');
+  if(t==='dream'){dreamDiv.classList.remove('hidden'); revealDreamBtn.classList.remove('hidden');}
+  if(t==='memory'){memoryDiv.classList.remove('hidden'); revealMemoryBtn.classList.remove('hidden');}
+  if(t==='secret'){secretDiv.classList.remove('hidden');}
+});
+</script>
+</body>
+</html>
